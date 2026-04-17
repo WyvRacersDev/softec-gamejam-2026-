@@ -407,6 +407,7 @@
 -r:"Library/PackageCache/com.unity.nuget.mono-cecil@ecb9724e46ff/Mono.Cecil.dll"
 -r:"Library/PackageCache/com.unity.testtools.codecoverage@19a841221620/lib/ReportGenerator/ReportGeneratorMerged.dll"
 -r:"Library/PackageCache/com.unity.visualscripting@8bed5ad90189/Runtime/VisualScripting.Flow/Dependencies/NCalc/Unity.VisualScripting.Antlr3.Runtime.dll"
+-r:"Library/Bee/artifacts/1900b0aE.dag/Unity.2D.Sprite.Editor.ref.dll"
 -r:"Library/Bee/artifacts/1900b0aE.dag/Unity.AI.Navigation.Editor.ConversionSystem.ref.dll"
 -r:"Library/Bee/artifacts/1900b0aE.dag/Unity.AI.Navigation.Editor.ref.dll"
 -r:"Library/Bee/artifacts/1900b0aE.dag/Unity.AI.Navigation.ref.dll"
@@ -485,12 +486,18 @@
 "Assets/StarterAssets/Mobile/Scripts/VirtualInputs/UIVirtualJoystick.cs"
 "Assets/StarterAssets/Mobile/Scripts/VirtualInputs/UIVirtualTouchZone.cs"
 "Assets/TutorialInfo/Scripts/Readme.cs"
+"Assets/custom scripts/AudioSequence.cs"
 "Assets/custom scripts/CameraEffects.cs"
 "Assets/custom scripts/ObjectPickup.cs"
 "Assets/custom scripts/PickableItem.cs"
+"Assets/custom scripts/PlayerHealth.cs"
 "Assets/custom scripts/Portal.cs"
 "Assets/custom scripts/PortalCamera.cs"
+"Assets/custom scripts/Projectile.cs"
+"Assets/custom scripts/RandomMusic.cs"
 "Assets/custom scripts/RotatingObjects.cs"
+"Assets/custom scripts/Turret.cs"
+"Assets/custom scripts/start_handler.cs"
 -langversion:9.0
 /deterministic
 /optimize+

@@ -12,12 +12,18 @@ public class PickableItem : MonoBehaviour
 
     private bool Picked_Up = false;
 
+    [Header("Outline")]
+    public Material OutlineMaterial;
+    public float OutlineScale = 1.05f;
+
+    private GameObject _outlineObject;
     void Awake()
     {
         OgPos = transform.position;
         OgRot = transform.rotation;
         Rb = gameObject.GetComponent<Rigidbody>();
         Cd = gameObject.GetComponent<Collider>();
+        SetupOutline();
     }
 
 
@@ -45,5 +51,35 @@ public class PickableItem : MonoBehaviour
         NewPickScript.Cd = NewCB;
         NewPickScript.Picked_Up = false;
 
+    }
+
+    void SetupOutline()
+    {
+        if (OutlineMaterial == null) return;
+
+        // create a new instance so we don't modify the shared material
+        Material outlineMat = new Material(OutlineMaterial);
+        outlineMat.SetFloat("_Cull", 1f); // 1 = Front culling = only back faces render
+
+        _outlineObject = new GameObject("Outline");
+        _outlineObject.transform.SetParent(transform);
+        _outlineObject.transform.localPosition = Vector3.zero;
+        _outlineObject.transform.localRotation = Quaternion.identity;
+        _outlineObject.transform.localScale = Vector3.one * OutlineScale;
+
+        MeshFilter mf = _outlineObject.AddComponent<MeshFilter>();
+        MeshRenderer mr = _outlineObject.AddComponent<MeshRenderer>();
+        mf.mesh = GetComponent<MeshFilter>().mesh;
+        mr.material = outlineMat;
+
+        _outlineObject.layer = gameObject.layer;
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if(!Picked_Up)
+        {
+            StartCoroutine(Dupe());
+        }
     }
 }

@@ -5,6 +5,9 @@ TagManager:
   serializedVersion: 3
   tags:
   - CinemachineTarget
+  - level clear cube
+  - weapon
+  - portals
   layers:
   - Default
   - TransparentFX
@@ -13,8 +16,8 @@ TagManager:
   - Water
   - UI
   - portals
-  - 
-  - 
+  - pickables
+  - goal
   - 
   - 
   - 

@@ -62,6 +62,9 @@ namespace StarterAssets
 		[SerializeField] private float _verticalVelocity;
 		public float _terminalVelocity = 53.0f;
 
+
+        public Vector3 _momentum = Vector3.zero;
+        public float MomentumDecay = 0.5f;
         public Vector3 _externalVelocity = Vector3.zero;
 
         // timeout deltatime
@@ -109,6 +112,14 @@ namespace StarterAssets
 				obj.Rotate();
 			}
 		}
+
+		public void ResetEnvironment()
+		{
+            foreach (RotatingObjects obj in RotatingObjects)
+            {
+                obj.ResetPos();
+            }
+        }
 
 		public float GetVerticalVelocity()
 		{
@@ -219,10 +230,25 @@ namespace StarterAssets
 				inputDirection = transform.right * _input.move.x + transform.forward * _input.move.y;
 			}
 
-			// move the player
-			_controller.Move(inputDirection.normalized * (_speed * Time.deltaTime) + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime + _externalVelocity * Time.deltaTime);
+            //// move the player
+            //_controller.Move(inputDirection.normalized * (_speed * Time.deltaTime) + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime + _externalVelocity * Time.deltaTime);
 
-			//lowering the force used to remove stuck player
+            if (_input.move != Vector2.zero)
+            {
+                _momentum = inputDirection.normalized * _speed;
+            }
+            else
+            {
+                _momentum = Vector3.Lerp(_momentum, Vector3.zero, Time.deltaTime * MomentumDecay);
+                
+				if (_momentum.magnitude < 0.01f) 
+					_momentum = Vector3.zero;
+            }
+
+            _controller.Move(_momentum * Time.deltaTime + new Vector3(0.0f, _verticalVelocity, 0.0f) * Time.deltaTime);
+
+
+            //lowering the force used to remove stuck player
             _externalVelocity = Vector3.Lerp(_externalVelocity, Vector3.zero, Time.deltaTime * 5f);
         }
 

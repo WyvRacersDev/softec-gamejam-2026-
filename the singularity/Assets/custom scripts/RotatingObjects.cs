@@ -6,6 +6,9 @@ public class RotatingObjects : MonoBehaviour
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
+    private Vector3 OgPos;
+    private Quaternion OgRot;
+
     public float XRotation;
     public float YRotation;
     public float ZRotation;
@@ -13,7 +16,8 @@ public class RotatingObjects : MonoBehaviour
     //private Rigidbody Rb;
     public void Rotate()
     {
-        transform.Rotate(XRotation,YRotation,ZRotation); //seedha transform se collision detection cook ho rhi thi
+        transform.Rotate(XRotation * Time.deltaTime, YRotation * Time.deltaTime, ZRotation * Time.deltaTime);
+        //seedha transform se collision detection cook ho rhi thi nvm us se aur bhi mout parh rhi
 
         //Quaternion deltaRotation = Quaternion.Euler(XRotation, YRotation, ZRotation);
         //Rb.MoveRotation(Rb.rotation * deltaRotation);
@@ -21,6 +25,9 @@ public class RotatingObjects : MonoBehaviour
 
     void Start()
     {
+
+        OgPos=transform.position;
+        OgRot=transform.rotation;
         //Rb= gameObject.AddComponent<Rigidbody>();
         //Rb.constraints= RigidbodyConstraints.FreezeAll;
         //gameObject.GetComponent<MeshCollider>().convex = true;
@@ -41,5 +48,11 @@ public class RotatingObjects : MonoBehaviour
         {
             controller._externalVelocity += -contact.normal * 50f;
         }
+    }
+
+  public void ResetPos()
+    {
+        transform.position = OgPos;
+        transform.rotation = OgRot;
     }
 }

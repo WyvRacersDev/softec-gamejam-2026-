@@ -22,7 +22,7 @@ public class Portal : MonoBehaviour
 
         if (fpc != null) TeleportPlayer(fpc);
       
-        LinkedPortal._cooldown = 0.1f;
+        LinkedPortal._cooldown = 0.5f;
         _cooldown = 0.5f;
     }
 
@@ -46,7 +46,7 @@ public class Portal : MonoBehaviour
         // teleport position + rotation
         cc.enabled = false;
         fpc.transform.position = TransformPosition(fpc.transform.position);
-        fpc.transform.rotation = RotateRotation(fpc.transform.rotation);
+        //fpc.transform.rotation = RotateRotation(fpc.transform.rotation);
         cc.enabled = true;
 
         // apply transferred velocity
